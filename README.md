@@ -116,9 +116,9 @@ Esto **no** es un entorno de producción, y conviene decirlo claro:
 
 He aprendido a pensar un clúster como código versionable: el `cluster.yaml` de k3d, los manifiestos por servicio con Kustomize y un Makefile que concentra todo el ciclo de vida hacen que el proyecto se reproduzca en minutos en cualquier máquina y en CI. También a desconfiar de las apariencias: un volumen «persistente» puede vivir dentro de un contenedor efímero, y tres réplicas no sirven de nada si el Ingress es único. Las pruebas de caída y persistencia me obligaron a seguir la cadena completa (serverlb de k3d → servicelb → Traefik → Services) antes de concluir nada. Si sigo, mi siguiente paso sería montar Traefik con varias réplicas y un PVC sobre un volumen Docker nombrado (o exportar la base antes de destruir), añadir TLS con certificados locales y una pequeña suite de tests automáticos de los manifiestos.
 
-## Autor y licencia
+## Autora y licencia
 
-**Nieves Casado Vicente** — proyecto formativo de 2º ASIR (Servicios de Red e Internet, curso 2026/2027).
+**Nieves Casado Vicente** — proyecto formativo de 2º ASIR (Servicios de Red e Internet, 2026/2027).
 
 NorteLog es una empresa **ficticia** creada solo con fines formativos; ningún servicio, dato ni envío es real.
 
