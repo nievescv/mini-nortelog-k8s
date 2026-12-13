@@ -15,6 +15,10 @@ El sistema tiene dos niveles. En el exterior, el navegador de Windows pide los n
 
 ![Arquitectura de mini-nortelog-k8s en dos niveles](docs/diagramas/arquitectura-nortelog.svg)
 
+## Capturas
+
+![Web corporativa de NorteLog](docs/capturas/web-nortelog.png)
+
 ## Tecnologías
 
 | Herramienta | Para qué se usa | Versión |
