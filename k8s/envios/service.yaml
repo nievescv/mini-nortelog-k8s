@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: envios
+  namespace: mini-nortelog
+  labels:
+    app: envios
+    part-of: mini-nortelog
+spec:
+  type: ClusterIP
+  selector:
+    app: envios
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

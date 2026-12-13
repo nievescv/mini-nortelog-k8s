@@ -1,0 +1,133 @@
+<svg width="1600" height="1000" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="titulo desc">
+  <title id="titulo">Arquitectura de mini-nortelog-k8s en dos niveles</title>
+  <desc id="desc">Nivel exterior con Windows, WSL2 y los contenedores de k3d; nivel interior con el Ingress de Traefik y los Services, Deployments, ConfigMap, Secret y PVC del namespace mini-nortelog.</desc>
+  <defs>
+    <marker id="flecha" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#41597a"/>
+    </marker>
+    <marker id="flecha-acento" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <polygon points="0 0, 10 4, 0 8" fill="#2e5aa8"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1000" fill="#f7f9fb"/>
+
+  <!-- Cabecera -->
+  <text x="64" y="60" font-family="Consolas, 'Courier New', monospace" font-size="15" letter-spacing="3" fill="#5b6b82">KUBERNETES · K3D · SERVICIOS DE RED E INTERNET</text>
+  <text x="64" y="116" font-family="Georgia, 'Times New Roman', serif" font-size="54" fill="#14273d">Mini NorteLog en Kubernetes</text>
+  <text x="64" y="152" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#5b6b82">Tres servicios publicados con Traefik sobre un clúster k3d de 1 servidor y 2 agentes, en el namespace mini-nortelog.</text>
+
+  <!-- Zona exterior -->
+  <rect x="40" y="184" width="1520" height="196" rx="12" fill="none" stroke="#9db4cc" stroke-width="1.5" stroke-dasharray="7,5"/>
+  <rect x="64" y="172" width="448" height="24" fill="#f7f9fb"/>
+  <text x="76" y="189" font-family="Consolas, 'Courier New', monospace" font-size="15" letter-spacing="2" fill="#2e5aa8">NIVEL EXTERIOR · WINDOWS + WSL2</text>
+
+  <!-- Conectores exteriores (antes de las cajas) -->
+  <path d="M440 280 L552 280" fill="none" stroke="#41597a" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M964 280 L1076 280" fill="none" stroke="#41597a" stroke-width="2" marker-end="url(#flecha)"/>
+  <rect x="458" y="252" width="76" height="20" fill="#f7f9fb"/>
+  <text x="496" y="266" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">HTTP :8080</text>
+  <rect x="972" y="252" width="96" height="20" fill="#f7f9fb"/>
+  <text x="1020" y="266" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">contenedores</text>
+
+  <!-- Cajas exteriores -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="80" y="224" width="360" height="128" rx="8" fill="#ffffff" stroke="#41597a" stroke-width="1.5"/>
+    <rect x="96" y="240" width="96" height="22" rx="3" fill="none" stroke="#9db4cc"/>
+    <text x="144" y="255" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" letter-spacing="1" fill="#41597a">CLIENTE</text>
+    <text x="96" y="292" font-size="21" font-weight="bold" fill="#14273d">Navegador en Windows</text>
+    <text x="96" y="320" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">web · envios · adminer</text>
+    <text x="96" y="340" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">*.nortelog.localhost:8080</text>
+
+    <rect x="564" y="224" width="400" height="128" rx="8" fill="#ffffff" stroke="#41597a" stroke-width="1.5"/>
+    <rect x="580" y="240" width="104" height="22" rx="3" fill="none" stroke="#9db4cc"/>
+    <text x="632" y="255" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" letter-spacing="1" fill="#41597a">ANFITRIÓN</text>
+    <text x="580" y="292" font-size="21" font-weight="bold" fill="#14273d">WSL2 · Ubuntu</text>
+    <text x="580" y="320" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">Docker 29 · k3d v5.9.0 · kubectl</text>
+    <text x="580" y="340" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">localhost reenvía el 8080 a WSL</text>
+
+    <rect x="1088" y="224" width="400" height="128" rx="8" fill="#ffffff" stroke="#41597a" stroke-width="1.5"/>
+    <rect x="1104" y="240" width="132" height="22" rx="3" fill="none" stroke="#9db4cc"/>
+    <text x="1170" y="255" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" letter-spacing="1" fill="#41597a">CLÚSTER K3D</text>
+    <text x="1104" y="292" font-size="21" font-weight="bold" fill="#14273d">1 server + 2 agentes</text>
+    <text x="1104" y="320" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">server-0 · agent-0 · agent-1</text>
+    <text x="1104" y="340" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">serverlb: 8080 → 80</text>
+  </g>
+
+  <!-- Zona interior -->
+  <rect x="40" y="408" width="1520" height="472" rx="12" fill="#eef4fa" stroke="#2e5aa8" stroke-width="1.5" stroke-dasharray="7,5"/>
+  <rect x="64" y="396" width="592" height="24" fill="#f7f9fb"/>
+  <text x="76" y="413" font-family="Consolas, 'Courier New', monospace" font-size="15" letter-spacing="2" fill="#2e5aa8">NIVEL INTERIOR · NAMESPACE MINI-NORTELOG</text>
+
+  <!-- Conector exterior -> interior e interior (antes de las cajas) -->
+  <path d="M1288 352 L1288 420 Q1288 432 1276 432 L812 432 Q800 432 800 442" fill="none" stroke="#2e5aa8" stroke-width="2.5" marker-end="url(#flecha-acento)"/>
+  <rect x="968" y="400" width="176" height="20" fill="#eef4fa"/>
+  <text x="1056" y="414" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#2e5aa8">8080 → Traefik :80</text>
+
+  <path d="M520 544 L520 548 Q520 556 512 556 L260 556 Q252 556 252 564 L252 594" fill="none" stroke="#41597a" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M700 544 L700 564 Q700 572 692 572 L636 572 Q628 572 628 580 L628 594" fill="none" stroke="#41597a" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M968 544 L968 594" fill="none" stroke="#41597a" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M968 824 L968 842 Q968 852 978 852 L1328 852 Q1338 852 1338 842 L1338 826" fill="none" stroke="#41597a" stroke-width="2" marker-end="url(#flecha)"/>
+  <rect x="1044" y="824" width="216" height="20" fill="#eef4fa"/>
+  <text x="1152" y="838" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">Service postgres:5432</text>
+
+  <!-- Caja Ingress (focal) -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="452" y="444" width="696" height="100" rx="8" fill="#fff4ec" stroke="#eb6c36" stroke-width="2.5"/>
+    <rect x="472" y="460" width="108" height="22" rx="3" fill="none" stroke="#eb6c36"/>
+    <text x="526" y="475" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" letter-spacing="1" fill="#b34a1d">INGRESS</text>
+    <text x="472" y="510" font-size="23" font-weight="bold" fill="#14273d">Ingress Traefik</text>
+    <text x="472" y="534" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">clase traefik · incluido en K3s · 3 hosts por nombre</text>
+  </g>
+
+  <!-- Columnas de servicios -->
+  <g font-family="Arial, Helvetica, sans-serif">
+    <rect x="84" y="596" width="336" height="228" rx="8" fill="#ffffff" stroke="#2e5aa8" stroke-width="1.5"/>
+    <rect x="100" y="612" width="84" height="22" rx="3" fill="none" stroke="#9db4cc"/>
+    <text x="142" y="627" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" letter-spacing="1" fill="#2e5aa8">SERVICE</text>
+    <text x="100" y="664" font-size="22" font-weight="bold" fill="#14273d">Web</text>
+    <text x="100" y="690" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">Service web · ClusterIP :80</text>
+    <line x1="100" y1="708" x2="404" y2="708" stroke="#c9d9ec" stroke-width="1"/>
+    <text x="100" y="740" font-size="19" font-weight="bold" fill="#14273d">Deployment web ×2</text>
+    <text x="100" y="766" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">nginx:1.28.0-alpine</text>
+    <text x="100" y="792" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#2e5aa8">ConfigMap → index.html</text>
+
+    <rect x="432" y="596" width="336" height="228" rx="8" fill="#ffffff" stroke="#2e5aa8" stroke-width="1.5"/>
+    <rect x="448" y="612" width="84" height="22" rx="3" fill="none" stroke="#9db4cc"/>
+    <text x="490" y="627" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" letter-spacing="1" fill="#2e5aa8">SERVICE</text>
+    <text x="448" y="664" font-size="22" font-weight="bold" fill="#14273d">Envíos</text>
+    <text x="448" y="690" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">Service envios · ClusterIP :80</text>
+    <line x1="448" y1="708" x2="752" y2="708" stroke="#c9d9ec" stroke-width="1"/>
+    <text x="448" y="740" font-size="19" font-weight="bold" fill="#14273d">Deployment envios ×3</text>
+    <text x="448" y="766" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">traefik/whoami:v1.11.0</text>
+    <text x="448" y="792" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#2e5aa8">sondas readiness/liveness</text>
+
+    <rect x="800" y="596" width="336" height="228" rx="8" fill="#ffffff" stroke="#2e5aa8" stroke-width="1.5"/>
+    <rect x="816" y="612" width="84" height="22" rx="3" fill="none" stroke="#9db4cc"/>
+    <text x="858" y="627" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" letter-spacing="1" fill="#2e5aa8">SERVICE</text>
+    <text x="816" y="664" font-size="22" font-weight="bold" fill="#14273d">Adminer</text>
+    <text x="816" y="690" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">Service adminer · ClusterIP :8080</text>
+    <line x1="816" y1="708" x2="1120" y2="708" stroke="#c9d9ec" stroke-width="1"/>
+    <text x="816" y="740" font-size="19" font-weight="bold" fill="#14273d">Deployment adminer ×1</text>
+    <text x="816" y="766" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">adminer:5.3.0</text>
+    <text x="816" y="792" font-family="Consolas, 'Courier New', monospace" font-size="13" fill="#2e5aa8">ADMINER_DEFAULT_SERVER=postgres</text>
+
+    <rect x="1168" y="596" width="336" height="228" rx="8" fill="#ffffff" stroke="#2e5aa8" stroke-width="1.5"/>
+    <rect x="1184" y="612" width="84" height="22" rx="3" fill="none" stroke="#9db4cc"/>
+    <text x="1226" y="627" text-anchor="middle" font-family="Consolas, 'Courier New', monospace" font-size="12" letter-spacing="1" fill="#2e5aa8">SERVICE</text>
+    <text x="1184" y="664" font-size="22" font-weight="bold" fill="#14273d">PostgreSQL</text>
+    <text x="1184" y="690" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">Service postgres · ClusterIP :5432</text>
+    <line x1="1184" y1="708" x2="1488" y2="708" stroke="#c9d9ec" stroke-width="1"/>
+    <text x="1184" y="740" font-size="19" font-weight="bold" fill="#14273d">Deployment postgres ×1</text>
+    <text x="1184" y="766" font-family="Consolas, 'Courier New', monospace" font-size="14" fill="#5b6b82">postgres:17.4-alpine</text>
+    <rect x="1184" y="780" width="176" height="24" rx="3" fill="#eef4fa" stroke="#9db4cc"/>
+    <text x="1196" y="796" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#2e5aa8">PVC 1Gi · local-path</text>
+    <rect x="1368" y="780" width="120" height="24" rx="3" fill="#eef4fa" stroke="#9db4cc"/>
+    <text x="1380" y="796" font-family="Consolas, 'Courier New', monospace" font-size="12" fill="#2e5aa8">Secret (.env)</text>
+  </g>
+
+  <!-- Pie -->
+  <line x1="64" y1="924" x2="1536" y2="924" stroke="#c9d9ec" stroke-width="1"/>
+  <text x="64" y="960" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="19" fill="#41597a">El PVC usa local-path: los datos viven en el contenedor del nodo y se pierden si el clúster se destruye.</text>
+  <text x="1536" y="960" text-anchor="end" font-family="Consolas, 'Courier New', monospace" font-size="13" letter-spacing="2" fill="#5b6b82">K3D · MINI-NORTELOG</text>
+</svg>

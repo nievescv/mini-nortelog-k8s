@@ -1,0 +1,15 @@
+# Credenciales reales: nunca se versionan (solo se sube .env.example)
+.env
+**/.env
+
+# Kubeconfig de k3d: contiene credenciales de administrador del clúster
+*.kubeconfig
+kubeconfig
+kubeconfig.yaml
+.kubeconfig
+
+# Sistemas operativos y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

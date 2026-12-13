@@ -1,0 +1,12 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: mini-nortelog
+servers: 1
+agents: 2
+# Version de K3s fijada: el clúster es siempre el mismo en cualquier equipo.
+image: rancher/k3s:v1.35.5-k3s1
+ports:
+  - port: 8080:80
+    nodeFilters:
+      - loadbalancer

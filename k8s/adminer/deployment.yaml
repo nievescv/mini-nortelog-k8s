@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: adminer
+  namespace: mini-nortelog
+  labels:
+    app: adminer
+    part-of: mini-nortelog
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: adminer
+  template:
+    metadata:
+      labels:
+        app: adminer
+        part-of: mini-nortelog
+    spec:
+      containers:
+        - name: adminer
+          image: adminer:5.3.0
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            # Nombre del Service de PostgreSQL dentro del mismo namespace:
+            # lo resuelve el DNS del clúster, sin ninguna dirección IP.
+            - name: ADMINER_DEFAULT_SERVER
+              value: postgres
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10

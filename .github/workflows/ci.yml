@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validar:
+    name: Validar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: yamllint
+        uses: ibiqlik/action-yamllint@v3
+        with:
+          config_file: .yamllint.yaml
+
+      - name: Instalar kubeconform
+        run: |
+          curl -fsSL -o kubeconform.tar.gz \
+            https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz
+          tar -xzf kubeconform.tar.gz kubeconform
+          sudo install -m 0755 kubeconform /usr/local/bin/kubeconform
+
+      - name: Instalar kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: v1.34.1
+
+      - name: kubeconform sobre los manifiestos renderizados
+        run: |
+          kubectl kustomize k8s/ > /tmp/rendered.yaml
+          kubeconform -strict -summary -kubernetes-version 1.35.0 /tmp/rendered.yaml
+
+      - name: gitleaks
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  desplegar:
+    name: Desplegar en k3d
+    needs: validar
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Instalar kubectl
+        uses: azure/setup-kubectl@v4
+        with:
+          version: v1.34.1
+
+      - name: Instalar k3d
+        run: |
+          curl -fsS https://raw.githubusercontent.com/k3d-io/k3d/main/install.sh \
+            | TAG=v5.9.0 bash
+
+      - name: Crear el clúster
+        run: k3d cluster create --config k3d/cluster.yaml --wait --timeout 300s
+
+      - name: Crear el Secret desde .env.example
+        run: |
+          cp .env.example .env
+          kubectl create secret generic nortelog-postgres-secret \
+            --namespace mini-nortelog \
+            --from-env-file=.env
+
+      - name: Desplegar con Kustomize
+        run: |
+          kubectl apply -k k8s/
+          kubectl wait --namespace mini-nortelog \
+            --for=condition=available deployment --all --timeout=300s
+
+      - name: Comprobar los tres servicios
+        run: |
+          for host in web.nortelog.localhost envios.nortelog.localhost adminer.nortelog.localhost; do
+            echo "Probando http://$host:8080 ..."
+            for attempt in 1 2 3 4 5 6; do
+              if curl -fsS --max-time 10 -H "Host: $host" http://localhost:8080/ >/dev/null; then
+                echo "$host OK"
+                break
+              fi
+              if [ "$attempt" -eq 6 ]; then
+                echo "$host NO responde"
+                exit 1
+              fi
+              sleep 5
+            done
+          done
+
+      - name: Borrar el clúster
+        if: always()
+        run: k3d cluster delete mini-nortelog
