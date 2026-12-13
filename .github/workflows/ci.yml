@@ -63,9 +63,7 @@ jobs:
       - name: Crear el Secret desde .env.example
         run: |
           cp .env.example .env
-          kubectl create secret generic nortelog-postgres-secret \
-            --namespace mini-nortelog \
-            --from-env-file=.env
+          make secret
 
       - name: Desplegar con Kustomize
         run: |
