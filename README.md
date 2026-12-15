@@ -10,6 +10,8 @@
 [![Licencia MIT](https://img.shields.io/badge/Licencia-MIT-yellow?style=flat-square)](LICENSE)
 
 [![CI](https://github.com/nievescv/mini-nortelog-k8s/actions/workflows/ci.yml/badge.svg)](https://github.com/nievescv/mini-nortelog-k8s/actions/workflows/ci.yml)
+[![Pull requests](https://img.shields.io/github/issues-pr-closed/nievescv/mini-nortelog-k8s)](https://github.com/nievescv/mini-nortelog-k8s/pulls?q=is%3Apr+is%3Aclosed)
+[![Issues](https://img.shields.io/github/issues/nievescv/mini-nortelog-k8s)](https://github.com/nievescv/mini-nortelog-k8s/issues)
 
 > **Mini NorteLog** es un proyecto de portfolio que despliega, en un clúster Kubernetes local creado con k3d, una versión reducida de los servicios de la empresa ficticia de logística NorteLog: su web corporativa (nginx), un seguimiento de envíos simulado (`traefik/whoami`), PostgreSQL con persistencia y Adminer, todo publicado tras un único Ingress de Traefik. Cualquier persona con Docker, k3d y kubectl puede clonarlo y levantar el mismo entorno en unos minutos con cuatro órdenes de Make, sin credenciales en Git y con una pipeline de GitHub Actions que reproduce el despliegue en un clúster limpio.
 
