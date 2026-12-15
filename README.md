@@ -98,7 +98,7 @@ mini-nortelog-k8s/
 │   └── ingress.yaml            # Traefik con 3 hosts
 ├── docs/
 │   ├── pruebas.md              # las 7 pruebas con comandos y resultados
-│   ├── adr/                    # 001-k3d.md: por qué k3d
+│   ├── adr/                    # 001 (k3d) y 002 (Secret idempotente)
 │   ├── capturas/               # evidencias de terminal y web
 │   └── diagramas/              # arquitectura (HTML/SVG)
 ├── runbooks/
