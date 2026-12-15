@@ -1,0 +1,21 @@
+name: Bug
+description: Informar de un fallo en el despliegue o en los servicios
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    attributes:
+      label: Descripción del fallo
+      description: Qué ha pasado y qué se esperaba.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Pasos para reproducirlo
+      description: Comandos exactos ejecutados y salida relevante (sin secretos ni credenciales).
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Entorno
+      description: Versiones de Docker, k3d, kubectl y sistema (WSL2/Ubuntu) donde ocurre.

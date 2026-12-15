@@ -1,0 +1,17 @@
+name: Mejora
+description: Proponer una mejora para el proyecto
+title: "[mejora] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    attributes:
+      label: Descripción de la mejora
+      description: Qué se propone y por qué. Si deriva de una prueba o limitación documentada, enlázala (docs/pruebas.md, README o ADR).
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Criterio de aceptación
+      description: Cómo se comprobará que la mejora funciona (comando, prueba o evidencia esperada).
+    validations:
+      required: true
